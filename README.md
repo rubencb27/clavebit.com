@@ -12,9 +12,9 @@ En el mundo Bitcoin, la seguridad es lo primero. Esta herramienta ha sido diseñ
 *   **Tag de CSP en el HTML** (Respaldo Local)
 *   **Huellas SHA-256 de los archivos** 
 
-- index.html: fceaddd3090309580c99a3990fae47e1f4245b1e6bc2be171958979028756a1d
-- transaccion.html: c959f6b261bd404b8c8d198399236e10497049be6240f022f5bef67e5f5ba233
-- billeterahd.html: 349edf02e6e57b90a96d881ee6792f7450ce7d10e739f96e6fecf53cd9cec118
+- index.html: 5119eb89776fc80e31b6e4d5e80378e5ee9ebd21cc5bf67fe11256f16eb45379
+- transaccion.html: 92364faa6372ce1e1b75204b0ae71988fa1e79de8f5ac2bf038252acef8e1b7f
+- billeterahd.html: c464120b436d426d670a85d21b60ce3f601fc50ba302aee954f5812454617c3d
 
 ## 🔌 Uso Seguro en Modo Offline (Recomendado)
 
