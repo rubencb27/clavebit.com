@@ -8,14 +8,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-    <title>Clave privada y dirección pública para Bitcoin.</title>
+    <title>Crear Billetera Bitcoin: Paper Wallet y Monedero Frío</title>
 	
 	 <!-- UN UNICO CSP CONSOLIDADO Y CORREGIDO -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
 	
-
     
-    <meta name="description" content="Generar una billetera de papel gratuita de Bitcoin con la clave privada para gastar y la dirección pública para recibir">
+    <meta name="description" content="Crea gratis tu billetera o monedero frío Bitcoin con la clave privada para gastar y la dirección pública para recibir">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="./favicon.ico" type="image/x-icon">
 	<link rel="canonical" href="https://clavebit.com" />
@@ -177,6 +176,70 @@
         #resumen-wif { color: #fbbf24; background: #0f172a; font-size: 1.1rem; font-weight: bold; }
         #resumen-direccion { color: #c084fc; background: #0f172a; font-size: 1.1rem; font-weight: bold; }
     </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1. ¿Qué es una Paper Wallet o billetera fría de Bitcoin y para qué sirve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Una Paper Wallet (billetera de papel) es una forma de guardar tus bitcoins fuera de Internet (offline), lo que en el mundo cripto se conoce como almacenamiento en frío (cold storage). Consiste en generar dos códigos únicos: una dirección pública y una clave privada y anotarlos en papel. Al no estar conectados a Internet ni depender de ninguna empresa o Exchange, tus fondos quedan protegidos frente a hackers, virus informáticos o quiebras de plataformas. Es ideal para ahorrar Bitcoin a largo plazo de forma gratuita y segura."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2. ¿Cómo crear mi billetera Bitcoin 100 % sin conexión (offline) paso a paso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para lograr una seguridad de primer nivel sigue estos sencillos pasos: Paso 1: Abre esta página web en tu ordenador o móvil (preferiblemente en modo incógnito). También puedes descargar el archivo .html desde https://github.com/rubencb27/clavebit.com/blob/main/index.html y ejecutarlo localmente. Paso 2: Desconecta tu dispositivo de Internet (apaga el Wi-Fi, activa el modo avión o desenchufa el cable de red). Paso 3: Sigue el proceso guiado de la aplicación para generar tu nueva billetera. Todos los cálculos matemáticos se realizan dentro de tu propio navegador sin enviar absolutamente nada por la red. Paso 4: Copia a mano en un papel la Clave Privada WIF que debe mantenerse en secreto y la Dirección Pública bc1q que puede compartirse para recibir bitcoins y comprueba que no haya errores al transcribirlas. Cierra la pestaña del navegador y reinicie el ordenador."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3. ¿Qué diferencia hay entre la dirección pública y la clave privada WIF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Piensa en tu billetera como un buzón de correo transparente con cerradura: Dirección Pública (empieza por bc1q...): es como la ranura del buzón o tu número de cuenta bancaria (IBAN). Puedes compartirla sin miedo con cualquier persona, amigo o plataforma para que te envíen bitcoins. Nadie puede robarte dinero sabiendo solo tu dirección pública. Clave Privada WIF (empieza por K o L): es la llave física que abre la cerradura del buzón. Quien tenga esta clave puede gastar o transferir todos los bitcoins guardados en esa dirección. Nunca le hagas fotos, no la guardes en la nube ni la compartas con nadie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4. ¿Por qué mi dirección empieza por \"bc1q\" y qué ventajas tiene?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las direcciones que comienzan por bc1q pertenecen al estándar moderno de Bitcoin llamado Native SegWit (Bech32). Frente a las direcciones antiguas que empezaban por 1 o por 3, las direcciones bc1q tienen dos grandes ventajas para ti: las comisiones de red son mucho más baratas cuando decidas mover tus bitcoins en el futuro, y su sistema de verificación evita que pierdas dinero si te equivocas al escribir una letra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5. ¿Cómo envío bitcoins a mi nueva billetera fría y cómo compruebo el saldo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para guardar bitcoins en tu billetera de papel, solo tienes que ir a la aplicación o exchange donde los hayas comprado, pulsar en \"Retirar\" o \"Enviar\" y pegar tu Dirección Pública (bc1q...). Cuando quieras comprobar cuánto saldo tienes acumulado, nunca introduzcas tu clave privada en ninguna web. Simplemente pega tu dirección pública en cualquier explorador de bloques gratuito (como mempool.space) y verás tu saldo al instante sin poner en riesgo tus fondos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "6. ¿Cómo puedo retirar o gastar los bitcoins cuando los necesite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cuando decidas gastar tus ahorros, tienes dos opciones: Barrer (Sweep) en una app móvil o de escritorio: descarga una billetera reconocida y compatible con Native SegWit (como BlueWallet en móvil o Electrum y Sparrow Wallet en ordenador), busca la opción \"Importar o barrer clave privada\" e introduce tu Clave Privada WIF. La aplicación transferirá todo el saldo a tu nueva billetera lista para gastar. Firma sin conexión: otra opción es utilizar nuestra herramienta integrada en el menú superior (Generar transacción) para firmar el envío sin exponer tu clave privada a Internet ni a ninguna billetera externa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "7. ¿Es seguro generar una billetera en ClaveBit? ¿Cómo puedo verificarlo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Correcto, sí. ClaveBit no utiliza bases de datos, no tiene rastreadores ni analíticas y no envía información a ningún servidor. Todo el proceso criptográfico ocurre en la memoria de tu propio dispositivo. Además, el código es 100 % abierto (Licencia MIT), lo que significa que cualquier programador puede auditarlo en nuestro repositorio de GitHub para comprobar que no existen puertas traseras. Incluso puedes guardar esta página como archivo en tu ordenador para usarla siempre sin conexión https://github.com/rubencb27/clavebit.com/blob/main/index.html"
+      }
+    }
+  ]
+}
+</script>
 
 </head>
 <body>
@@ -186,12 +249,12 @@
     
 
     <div class="header-proyecto">
-	 <p class="main-descripcion" style="color: #f7931a;">>> <a href="https://clavebit.com/billeterahd.html" rel="noopener" style="text-decoration: none;color: orange;">Billetera HD (BIP39/BIP84)</a></p>
+	 <p class="main-descripcion" style="color: #f7931a;">>> <a href="https://clavebit.com/billeterahd.html" rel="noopener" style="text-decoration: none;color: orange;">Billetera HD (BIP39/BIP84)</a></p><br>
   <p class="main-descripcion" style="color: #f7931a;">>> <a href="https://clavebit.com/transaccion.html" rel="noopener" style="text-decoration: none;color: orange;">Generar transacción</a></p>
   <a href="bitcoin:bc1q8tzdrqrpl9p33xc5cvk2an68cct7ep58eqklx7"
-   style="position: fixed; top: 16px; right: 16px; text-decoration: none; font-size: 1.2rem; color: #f7931a; font-weight: bold;">Donar con Bitcoin</a>
-<h1 class="main-titulo">Clave privada y dirección pública para Bitcoin</h1>
-        <p class="main-descripcion">Generar una billetera de papel gratuita de Bitcoin con la clave privada para gastar y la dirección pública para recibir. <a href="./instrucciones.pdf" download style="text-decoration: none; color: red;"><b>Instrucciones</b></a> de uso y seguridad</p>
+   style="position: fixed; top: 16px; right: 16px; text-decoration: none; font-size: 1.2rem; color: #f7931a; font-weight: bold;">Donar Bitcoin</a> <br>Donar Bitcoin: bc1q8tzdrqrpl9p33xc5cvk2an68cct7ep58eqklx7<br><br>
+<h1 class="main-titulo">Generador de Billetera Bitcoin en Papel (monedero frío)</h1>
+       <p class="main-descripcion">Crea gratis tu billetera o monedero frío Bitcoin con la clave privada para gastar y la dirección pública para recibir <a href="./instrucciones.pdf" download style="text-decoration: none; color: red;"><b>Instrucciones</b></a> de uso y seguridad 100 % sin conexión (offline)</p>
 </div>
 
     <div class="grid-botones">
@@ -225,7 +288,7 @@
 	
 	<div class="paso-seccion p1">
     <span class="paso-tag">PASO 1: ENTROPÍA Y ORIGEN</span>
-    <h4 class="paso-titulo">Clave Privada (Binario y Hexadecimal)</h4>
+    <h2 class="paso-titulo">Clave Privada (Binario y Hexadecimal)</h2>
 	
 	
 	 <p class="paso-descripcion">La clave privada es un número aleatorio de 256 bits (32 bytes) generado aleatoriamente. Lanzamos una moneda 256 veces: si sale cara apuntamos 1 y si sale cruz anotamos 0. Además tiene que ser mayor que cero y menor que el orden del punto generador de secp256k1.</p>
@@ -243,14 +306,14 @@
 
     <div class="paso-seccion p2">
         <span class="paso-tag">PASO 2: CONTEXTUALIZACIÓN</span>
-        <h4 class="paso-titulo">Red principal de Bitcoin y clave pública comprimida</h4>
+        <h2 class="paso-titulo">Red principal de Bitcoin y clave pública comprimida</h2>
         <p class="paso-descripcion">Añadimos un byte como prefijo <span style="color: #f7931a; font-weight: bold;">80</span> (red principal de Bitcoin) y añadimos otro byte como sufijo <span style="color: #38bdf8; font-weight: bold;">01</span> (clave pública derivada será comprimida). Ahora tendremos 32 bytes de clave privada + 1 byte (80) + 1 byte (01) = 34 bytes o 68 caracteres.</p>
         <div id="wp-btc-meta" class="terminal-box">Clave hexadecimal extendida...</div>
     </div>
 
     <div class="paso-seccion p3">
         <span class="paso-tag">PASO 3: SEGURIDAD CONTRA ERRORES</span>
-        <h4 class="paso-titulo">Cálculo del Checksum (Doble SHA-256)</h4>
+        <h2 class="paso-titulo">Cálculo del Checksum (Doble SHA-256)</h2>
         <p class="paso-descripcion">Se procesa la cadena hexadecimal extendida a través de dos rondas consecutivas del algoritmo SHA-256. Obtenemos un resumen de 32 bytes de los cuales los primeros 8 caracteres (4 bytes) del segundo resultado actúan como código de verificación.</p>
         <div class="paso-subetiqueta">Primer SHA-256:</div>
         <div id="wp-btc-sha1" class="terminal-box">Primer SHA-256...</div>
@@ -264,7 +327,7 @@
 
     <div class="paso-seccion p4">
         <span class="paso-tag">PASO 4: EMPAQUETADO HUMANO</span>
-        <h4 class="paso-titulo">Formato de Importación de Cartera (WIF)</h4>
+        <h2 class="paso-titulo">Formato de Importación de Cartera (WIF)</h2>
         <p class="paso-descripcion">Se añade el checksum al final de la clave hexadecimal extendida. Esto dará como resultado una cadena hexadecimal de 76 caracteres (38 bytes). Todo el bloque hexadecimal resultante se codifica a Base58 (alfabeto sin caracteres ambiguos como O, 0, l, I) para hacerla más corta y fácil de leer.</p>
         <div class="paso-subetiqueta" style="color: #ec4899;">Estructura Hexadecimal Unificada:</div>
         <div id="wp-btc-paquete-hex" class="terminal-box">Clave hexadecimal unificada...</div>
@@ -275,14 +338,14 @@
 
     <div class="paso-seccion p5">
         <span class="paso-tag">PASO 5: IDENTIDAD EN LA BLOCKCHAIN</span>
-        <h4 class="paso-titulo">Cálculo de Clave Pública (secp256k1)</h4>
+        <h2 class="paso-titulo">Cálculo de Clave Pública (secp256k1)</h2>
         <p class="paso-descripcion">La clave privada hexadecimal se usa como un escalar matemático que multiplica a un punto base fijo (punto generador) en la curva elíptica. Obtenemos un punto (X,Y) -clave pública- en la curva elíptica. La forma comprimida almacena la coordenada X junto con el prefijo 02 o 03 que indica si la coordenada Y es par o impar(66 caracteres hexadecimales - 33 bytes-)</p>
         <div id="wp-btc-publica" class="terminal-box">Clave pública...</div>
     </div>
 
     <div class="paso-seccion p6">
         <span class="paso-tag">PASO 6: HASHEADO DE CLAVE PÚBLICA (HASH160)</span>
-        <h4 class="paso-titulo">Reducción Criptográfica del Identificador</h4>
+        <h2 class="paso-titulo">Reducción Criptográfica del Identificador</h2>
         <p class="paso-descripcion">Para reducir el tamaño del identificador y evitar exponer directamente la clave pública, la clave pública se pasa por un SHA-256 binario y el resultado inmediatamente por RIPEMD-160. Obtenemos el HASH160, que servirá como base para construir la dirección Bitcoin.</p>
         
        <div class="paso-subetiqueta" style="color: #60a5fa;">SHA-256 de la clave pública:</div>
@@ -297,7 +360,7 @@
 
     <div class="paso-seccion p7">
         <span class="paso-tag">PASO 7: IDENTIFICADOR DE DESTINO</span>
-        <h4 class="paso-titulo">Dirección Native SegWit (Bech32 - P2WPKH - BIP 173)</h4>
+        <h2 class="paso-titulo">Dirección Native SegWit (Bech32 - P2WPKH - BIP 173)</h2>
         <p class="paso-descripcion">Calculamos el Checksum: agrupamos el hash160 (20 bytes = 160 bits) en grupos de 5 bits (base 32) y obtenemos 32 valores con rangos de 0 a 31. Añadimos el prefijo 0 para indicar Native SegWit P2WPKH (versión 0) y ahora tenemos 33 valores. El prefijo bc entra en juego: se divide el valor ASCII de cada letra (b=98, c=99) en sus 3 bits superiores y 5 bits inferiores resultando con el separador intermedio 0 el vector [3, 3, 0, 2, 3]. Añadimos como prefijo estos 5 valores a los 33 que teníamos y resultan 38 valores. Además añadimos seis ceros al final (espacio reservado para el checksum) resultando 44 valores en base 32. La función matemática Polymod BCH procesa esta lista mediante una división polinómica usando un polinomio generador específico y obtenemos un número entero de 30 bits al que le aplicamos un XOR con la constante 1 (la constante de Bech32, BIP 173), dándonos el residuo polinomial final de 30 bits, lo agrupamos en 6 bloques independientes de 5 bits cada uno y convertimos a base 32 dándonos el resultado el Checksum (6 valores en base 32).</p> 
         
         <p class="paso-descripcion">Transformamos los 39 valores en base 32 (33 iniciales + checksum) a texto utilizando la tabla de sustitución oficial de caracteres de Bitcoin [BIP 173] Alfabeto Bech32 siendo el primer valor 0 => q (versión de testigo) y ponemos como prefijo bc1 (42 caracteres).</p>
@@ -307,9 +370,9 @@
     </div>
 
     <div class="seccion-resumen">
-        <h3 style="margin: 0 0 15px 0; color: #92400e; font-size: 1.2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">
+        <h2 style="margin: 0 0 15px 0; color: #92400e; font-size: 1.2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">
             📋 Anota tu Cartera
-        </h3>
+        </h2>
         
         <div class="paso-subetiqueta" style="color: #b45309; font-weight: bold;">Clave Privada en formato WIF (guardar en secreto):</div>
         <div id="resumen-wif" class="terminal-box">Clave privada WIF...</div>
@@ -317,7 +380,73 @@
         <div class="paso-subetiqueta" style="color: #b45309; font-weight: bold; margin-top: 15px;">Dirección Pública bc1q (compartir para recibir fondos):</div>
         <div id="resumen-direccion" class="terminal-box">Dirección pública bc1q...</div>
     </div>
+	
+	<section style="margin-top: 2rem; border-top: 1px solid #333; padding-top: 1.5rem;">
+  <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Preguntas frecuentes (FAQ)</h2>
+
+  <details style="margin-bottom: 0.85rem; cursor: pointer;">
+    <summary style="font-weight: 600;">1. ¿Qué es una Paper Wallet o billetera fría de Bitcoin y para qué sirve?</summary>
+    <p style="margin-top: 0.5rem; line-height: 1.6; opacity: 0.9;">
+      Una <strong>Paper Wallet (billetera de papel)</strong> es una forma de guardar tus bitcoins fuera de Internet (offline), lo que en el mundo cripto se conoce como <strong>almacenamiento en frío (cold storage)</strong>. Consiste en generar dos códigos únicos: una dirección pública y una clave privada y anotarlos en papel. Al no estar conectados a Internet ni depender de ninguna empresa o Exchange, tus fondos quedan protegidos frente a hackers, virus informáticos o quiebras de plataformas. Es ideal para ahorrar Bitcoin a largo plazo de forma gratuita y segura.
+    </p>
+  </details>
+
+  <details style="margin-bottom: 0.85rem; cursor: pointer;">
+    <summary style="font-weight: 600;">2. ¿Cómo crear mi billetera Bitcoin 100 % sin conexión (offline) paso a paso?</summary>
+    <p style="margin-top: 0.5rem; line-height: 1.6; opacity: 0.9;">
+      Para lograr una seguridad de primer nivel sigue estos sencillos pasos:<br>
+      <strong>Paso 1:</strong> Abre esta página web en tu ordenador o móvil (preferiblemente en modo incógnito). También puedes descargar el archivo .html desde <a href="https://github.com/rubencb27/clavebit.com/blob/main/index.html" text-decoration: none; target="_blank" color: #f7931a;>
+https://github.com/rubencb27/clavebit.com/blob/main/index.html</a> y ejecutarlo localmente.<br>
+      <strong>Paso 2:</strong> Desconecta tu dispositivo de Internet (apaga el Wi-Fi, activa el modo avión o desenchufa el cable de red).<br>
+      <strong>Paso 3:</strong> Sigue el proceso guiado de la aplicación para generar tu nueva billetera. Todos los cálculos matemáticos se realizan dentro de tu propio navegador sin enviar absolutamente nada por la red.<br>
+      <strong>Paso 4:</strong> Copia a mano en un papel la <strong>Clave Privada WIF</strong> que debe mantenerse en secreto y la <strong>Dirección Pública bc1q</strong> que puede compartirse para recibir bitcoins y comprueba que no haya errores al transcribirlas. Cierra la pestaña del navegador y reinicie el ordenador.
+    </p>
+  </details>
+
+  <details style="margin-bottom: 0.85rem; cursor: pointer;">
+    <summary style="font-weight: 600;">3. ¿Qué diferencia hay entre la dirección pública y la clave privada WIF?</summary>
+    <p style="margin-top: 0.5rem; line-height: 1.6; opacity: 0.9;">
+      Piensa en tu billetera como un buzón de correo transparente con cerradura:<br>
+      • <strong>Dirección Pública (empieza por bc1q...):</strong> es como la ranura del buzón o tu número de cuenta bancaria (IBAN). Puedes compartirla sin miedo con cualquier persona, amigo o plataforma para que te envíen bitcoins. Nadie puede robarte dinero sabiendo solo tu dirección pública.<br>
+      • <strong>Clave Privada WIF (empieza por K o L):</strong> es la llave física que abre la cerradura del buzón. Quien tenga esta clave puede gastar o transferir todos los bitcoins guardados en esa dirección. Nunca le hagas fotos, no la guardes en la nube ni la compartas con nadie.
+    </p>
+  </details>
+
+  <details style="margin-bottom: 0.85rem; cursor: pointer;">
+    <summary style="font-weight: 600;">4. ¿Por qué mi dirección empieza por "bc1q" y qué ventajas tiene?</summary>
+    <p style="margin-top: 0.5rem; line-height: 1.6; opacity: 0.9;">
+      Las direcciones que comienzan por <strong>bc1q</strong> pertenecen al estándar moderno de Bitcoin llamado <strong>Native SegWit (Bech32)</strong>. Frente a las direcciones antiguas que empezaban por <em>1</em> o por <em>3</em>, las direcciones <em>bc1q</em> tienen dos grandes ventajas para ti: las comisiones de red son mucho más baratas cuando decidas mover tus bitcoins en el futuro, y su sistema de verificación evita que pierdas dinero si te equivocas al escribir una letra.
+    </p>
+  </details>
+
+  <details style="margin-bottom: 0.85rem; cursor: pointer;">
+    <summary style="font-weight: 600;">5. ¿Cómo envío bitcoins a mi nueva billetera fría y cómo compruebo el saldo?</summary>
+    <p style="margin-top: 0.5rem; line-height: 1.6; opacity: 0.9;">
+      Para guardar bitcoins en tu billetera de papel, solo tienes que ir a la aplicación o exchange donde los hayas comprado, pulsar en "Retirar" o "Enviar" y pegar tu <strong>Dirección Pública (bc1q...)</strong>. Cuando quieras comprobar cuánto saldo tienes acumulado, <strong>nunca introduzcas tu clave privada en ninguna web</strong>. Simplemente pega tu dirección pública en cualquier explorador de bloques gratuito (como <a href="https://mempool.space/es/" text-decoration: none; target="_blank" color: #f7931a;>
+<em>mempool.space</em></a>) y verás tu saldo al instante sin poner en riesgo tus fondos.
+    </p>
+  </details>
+
+  <details style="margin-bottom: 0.85rem; cursor: pointer;">
+    <summary style="font-weight: 600;">6. ¿Cómo puedo retirar o gastar los bitcoins cuando los necesite?</summary>
+    <p style="margin-top: 0.5rem; line-height: 1.6; opacity: 0.9;">
+      Cuando decidas gastar tus ahorros, tienes dos opciones:<br>
+      • <strong>Barrer (Sweep) en una app móvil o de escritorio:</strong> descarga una billetera reconocida y compatible con Native SegWit (como <em>BlueWallet</em> en móvil o <em>Electrum</em> y <em>Sparrow Wallet</em> en ordenador), busca la opción "Importar o barrer clave privada" e introduce tu <strong>Clave Privada WIF</strong>. La aplicación transferirá todo el saldo a tu nueva billetera lista para gastar.<br>
+      • <strong>Firma sin conexión:</strong> otra opción es utilizar nuestra herramienta integrada en el menú superior (<em><a href="https://clavebit.com/transaccion.html" text-decoration: none; target="_blank">Generar transacción</a></em>) para firmar el envío sin exponer tu clave privada a Internet ni a ninguna billetera externa.
+    </p>
+  </details>
+
+  <details style="margin-bottom: 0.85rem; cursor: pointer;">
+    <summary style="font-weight: 600;">7. ¿Es seguro generar una billetera en ClaveBit? ¿Cómo puedo verificarlo?</summary>
+    <p style="margin-top: 0.5rem; line-height: 1.6; opacity: 0.9;">
+      Correcto, si. ClaveBit no utiliza bases de datos, no tiene rastreadores ni analíticas y no envía información a ningún servidor. Todo el proceso criptográfico ocurre en la memoria de tu propio dispositivo. Además, el código es <strong>100 % abierto (Licencia MIT)</strong>, lo que significa que cualquier programador puede auditarlo en nuestro repositorio de GitHub para comprobar que no existen puertas traseras. Incluso puedes guardar esta página como archivo en tu ordenador para usarla siempre sin conexión <a href="https://github.com/rubencb27/clavebit.com/blob/main/index.html" text-decoration: none; target="_blank" color: #f7931a;>
+https://github.com/rubencb27/clavebit.com/blob/main/index.html</a>
+    </p>
+  </details>
+</section>
+
 </div>
+
 
 
 
